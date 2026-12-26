@@ -1,0 +1,50 @@
+{
+  "name": "@quandelia/next-recovery",
+  "version": "0.1.0",
+  "description": "Recover from missing Next.js scripts before React starts, with one guarded retry and a localized fallback.",
+  "keywords": [
+    "chunkloaderror",
+    "deployment",
+    "nextjs",
+    "react",
+    "recovery"
+  ],
+  "license": "MIT",
+  "author": "Quandelia",
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc --emitDeclarationOnly && node build.mjs",
+    "prepack": "npm run check",
+    "check": "npm run lint && npm test",
+    "format": "oxfmt --write src tests build.mjs package.json tsconfig.json",
+    "lint": "oxlint --deny-warnings src tests build.mjs && oxfmt --check src tests build.mjs package.json tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "esbuild": "0.28.2",
+    "oxfmt": "0.78.0",
+    "oxlint": "^1.93.0",
+    "playwright": "1.66.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  }
+}
