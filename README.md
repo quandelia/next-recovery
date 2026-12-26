@@ -1,5 +1,7 @@
 # @quandelia/next-recovery
 
+[npm](https://www.npmjs.com/package/@quandelia/next-recovery) · [GitHub](https://github.com/quandelia/next-recovery) · [Issues](https://github.com/quandelia/next-recovery/issues)
+
 Recover when a browser requests a Next.js script that disappeared during a deployment. The component renders a small inline script in the HTML, so it can show a reload button even when React cannot start. It makes no requests during a healthy page load.
 
 ## Install
@@ -61,6 +63,14 @@ npm pack
 ```
 
 The check runs formatting, lint, type checking, the build and Chromium tests. Test the packed archive in a production build of a Next.js app before publishing that same archive.
+
+## Release
+
+Update the version and [changelog](https://github.com/quandelia/next-recovery/blob/production/CHANGELOG.md) on `development`. After the checks pass, merge into `production` and tag that commit with the matching version, for example `v0.1.1`.
+
+Download the tested archive from [GitHub Actions](https://github.com/quandelia/next-recovery/actions/workflows/release.yml). Stage that archive with `npm stage publish ./quandelia-next-recovery-X.Y.Z.tgz --access public --ignore-scripts`. After npm finishes validation, approve the release with 2FA and compare the published archive with the tested one.
+
+[Report a security issue privately](https://github.com/quandelia/next-recovery/blob/production/SECURITY.md)
 
 ## License
 

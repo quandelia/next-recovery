@@ -1,0 +1,52 @@
+name: Check and release
+
+on:
+  pull_request:
+  push:
+    branches: [development, production]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium --only-shell
+      - name: Check, build and pack
+        run: npm pack --foreground-scripts
+      - name: Verify the installed package
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-save "$GITHUB_WORKSPACE"/quandelia-next-recovery-*.tgz react@19.2.4 react-dom@19.2.4
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { createElement } from "react";
+          import { renderToStaticMarkup } from "react-dom/server";
+          import { NextRecovery } from "@quandelia/next-recovery";
+          assert.match(renderToStaticMarkup(createElement(NextRecovery)), /^<script.*next-recovery:retry/);
+          JS
+      - name: Verify the production tag
+        if: github.ref_type == 'tag'
+        run: |
+          git merge-base --is-ancestor HEAD origin/production
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - name: Save the tested archive
+        if: github.ref_type == 'tag'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ github.ref_name }}
+          path: quandelia-next-recovery-*.tgz
+          if-no-files-found: error
+          retention-days: 7

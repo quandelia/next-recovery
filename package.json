@@ -1,6 +1,6 @@
 {
   "name": "@quandelia/next-recovery",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Recover from missing Next.js scripts before React starts, with one guarded retry and a localized fallback.",
   "keywords": [
     "chunkloaderror",
@@ -9,8 +9,16 @@
     "react",
     "recovery"
   ],
+  "homepage": "https://github.com/quandelia/next-recovery#readme",
+  "bugs": {
+    "url": "https://github.com/quandelia/next-recovery/issues"
+  },
   "license": "MIT",
   "author": "Quandelia",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quandelia/next-recovery.git"
+  },
   "files": [
     "dist/index.js",
     "dist/index.d.ts"
